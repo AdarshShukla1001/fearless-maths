@@ -1,0 +1,9 @@
+.band { position: relative; }
+.inner { max-width: 1240px; margin: 0 auto; padding: 4rem var(--gutter-r) 4.2rem var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+.lead { font-size: 1.25rem; line-height: 1.45; }
+@media (min-width: 900px) { .inner { padding-top: 6rem; padding-bottom: 6.2rem; gap: 2.4rem; } .lead { font-size: 1.4rem; } }
+.white { background: var(--sheet); } .mist { background: var(--mist); } .play { background: var(--sun-soft); }
+.ink { background: var(--ink); color: #fff; --focus: var(--sun); }
+/* The booking ground: the main button turns white so it stays the brightest thing there. */
+.ink :global(.btn) { background: #fff; color: var(--ink); box-shadow: 0 5px 0 var(--sun); }
+.ink :global(.btn):hover { box-shadow: 0 3px 0 var(--sun); } .ink :global(.btn):active { box-shadow: none; }

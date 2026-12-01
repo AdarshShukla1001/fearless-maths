@@ -1,0 +1,16 @@
+.box { border-radius: 26px; display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; background: #fff; }
+.tabs { display: flex; gap: 0.6rem; overflow-x: auto; padding: 1rem; scrollbar-width: none; background: #fff; border-bottom: 4px solid rgba(28, 43, 79, 0.08); }
+.tabs button { flex: 0 0 auto; border: 0; border-radius: 14px; padding: 0.7rem 1.1rem; min-height: 64px; background: var(--mist); text-align: left; display: grid; line-height: 1.25; cursor: pointer; transition: transform 0.15s; }
+.tabs button b { font: 700 1.2rem/1.2 var(--display); }
+.tabs button span { font-size: 1rem; }
+.tabs button:hover { transform: translateY(-2px); }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.stage { background: var(--mist); padding: 1.6rem 1rem 1.8rem; min-height: 560px; display: grid; align-items: center; }
+@media (min-width: 900px) { .tabs button { flex: 1 1 0; } .stage { padding: 2rem; } }
+@media (max-width: 699px) {
+  .tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; padding: 0.7rem; }
+  .tabs button { grid-column: span 2; padding: 0.55rem 0.7rem; min-height: 60px; }
+  .tabs button:nth-child(n + 4) { grid-column: span 3; }
+  .tabs button b { font-size: 1.05rem; } .tabs button span { font-size: 0.92rem; }
+  .stage { min-height: 500px; }
+}

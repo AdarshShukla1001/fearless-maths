@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
+.claude
+# Private working files: plans, prices and old versions stay on this computer.
+PARENT-PLAN.md
+fearless-maths-plan.html
+archive

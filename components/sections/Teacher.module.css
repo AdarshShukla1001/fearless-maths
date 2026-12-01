@@ -1,0 +1,9 @@
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center; }
+.text { display: grid; gap: 1.1rem; font-size: 1.3rem; line-height: 1.5; }
+.demo { background: var(--mist); border-radius: 22px; padding: 1.4rem 1.3rem 1.8rem; display: grid; gap: 0.9rem; justify-items: center; text-align: center; min-width: 0; }
+.svg { width: 100%; height: auto; overflow: visible; }
+.t { font: 800 38px/1 var(--display); text-anchor: middle; }
+.b { transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.svg[data-i="1"] .b, .svg[data-i="2"] .b { transform: translateX(34px); }
+.say { font: 700 1.4rem/1.25 var(--display); min-height: 2.5em; display: grid; place-items: center; }
+@media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } .demo { padding: 2rem; } }

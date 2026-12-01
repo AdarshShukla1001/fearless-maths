@@ -1,0 +1,14 @@
+.free { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.2rem; }
+.free li { border-radius: 22px; padding: 1.4rem 1.5rem 1.5rem; background: var(--sun-soft); display: grid; gap: 0.3rem; align-content: start; }
+.free h3 { font-size: 1.5rem; font-weight: 800; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem 4rem; align-items: start; padding-top: 1.2rem; }
+.sheet { background-color: #fff; padding: 1.5rem 1.5rem 1.8rem 3.4rem; display: grid; gap: 0.35rem; box-shadow: 0 20px 40px -18px rgba(28, 43, 79, 0.45); transform: rotate(-1.2deg);
+  background-image: linear-gradient(90deg, transparent 2.3rem, var(--margin) 2.3rem, var(--margin) calc(2.3rem + 1.5px), transparent calc(2.3rem + 1.5px)), linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 100% 100%, 24px 24px, 24px 24px; }
+.sheet h3 { font-size: 1.15rem; margin-top: 0.9rem; }
+.head { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; max-width: none; }
+.gap { background: var(--clay-soft); color: var(--clay); border-radius: 8px; padding: 0.4rem 0.7rem; justify-self: start; }
+.sheet ul { padding-left: 1.1rem; list-style: disc; } .sheet li::marker { color: var(--green); }
+.grid figcaption { font-size: 1rem; color: var(--soft); padding-top: 1.2rem; }
+.safe { display: grid; gap: 0.6rem; } .safe h3 { font-size: 1.6rem; font-weight: 800; }
+.safe li { padding: 0.75rem 0; border-bottom: 1px solid var(--line); line-height: 1.4; font-size: 1.15rem; }
+@media (min-width: 860px) { .grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }

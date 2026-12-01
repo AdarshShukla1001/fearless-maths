@@ -1,0 +1,41 @@
+/* Seven colours, each with one job. Blue: main buttons and links. Marigold: Gappu, play, the recommended choice.
+   Green: real progress. Clay: needs work. White and mist: grounds. Ink: words and the booking ground. Single light theme. */
+:root {
+  color-scheme: light;
+  --sheet: #ffffff; --mist: #eef4fd; --ink: #1c2b4f; --blue: #2454c0; --blue-edge: #163a8c;
+  --sun: #ffc83d; --sun-soft: #fff3d1; --green: #17663f; --green-soft: #dff4e8; --clay: #8f3f1c; --clay-soft: #fdebe2;
+  --soft: #4a5a82; --line: #cbdaf0; --edge: #7c8db3; --focus: var(--blue);
+  --rule: rgba(36, 84, 192, 0.1); --margin: rgba(143, 63, 28, 0.35);
+  --display: var(--font-baloo), "Trebuchet MS", sans-serif;
+  --body: var(--font-mukta), "Segoe UI", system-ui, sans-serif;
+  --gutter: max(18px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(18px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font: 400 1.125rem/1.6 var(--body); background: var(--sheet);
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.1; text-wrap: balance; letter-spacing: -0.012em; }
+h1 { font-size: clamp(2.9rem, 6.6vw, 5.4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.03em; }
+h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.03; letter-spacing: -0.022em; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+p { max-width: 62ch; text-wrap: pretty; }
+a { color: var(--blue); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+img { max-width: 100%; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.btn {
+  display: inline-block; background: var(--blue); color: #fff; font-weight: 700; font-size: 1.15rem; line-height: 1.2; text-decoration: none; text-align: center;
+  padding: 0.95rem 1.5rem; border: 0; border-radius: 12px; box-shadow: 0 5px 0 var(--blue-edge); cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
+}
+.btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--blue-edge); }
+.btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--blue-edge); }
+.btn[disabled] { background: #dde5f2; color: #5d6b8d; box-shadow: none; transform: none; cursor: default; }
+.btn-plain { background: var(--sheet); border: 1.5px solid var(--edge); border-radius: 12px; padding: 0.85rem 1.3rem; font-weight: 600; cursor: pointer; text-decoration: none; color: var(--ink); line-height: 1.2; }
+.btn-plain:hover { border-color: var(--blue); }
+.skip { position: absolute; left: -999px; top: 0; background: var(--sheet); padding: 0.7rem 1rem; z-index: 30; }
+.skip:focus { left: 8px; top: 8px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
