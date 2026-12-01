@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Jump } from "@/components/Jump";
 import { Scene } from "@/components/three/Scene";
 import { cta } from "@/content/landing";
 import { badge, classes, feedback, isRight, LEVELS, makeRound, starsFor, type Exercise, type Grade } from "@/lib/game";
@@ -96,7 +96,7 @@ export function Game() {
             <h2 ref={head} tabIndex={-1}>Tower fixed with {total(p.stars)} of {LEVELS * 3} stars!</h2>
             <ul className={s.skills}>{p.round.map((x, i) => <li key={x.skill}><span>{x.skill}</span><span aria-label={`${p.stars[i]} of 3 stars`}>{[1, 2, 3].map((n) => <Star key={n} on={n <= p.stars[i]} />)}</span></li>)}</ul>
             <p className={s.soft}>Five sums cannot show the whole picture. The free class looks properly.</p>
-            <div className={s.acts}><button type="button" className="btn-plain" onClick={() => begin(p.grade)}>New sums</button><button type="button" className="btn-plain" onClick={leave}>Another class</button><Link className={s.book} href={cta.href}>{cta.label}</Link></div>
+            <div className={s.acts}><button type="button" className="btn-plain" onClick={() => begin(p.grade)}>New sums</button><button type="button" className="btn-plain" onClick={leave}>Another class</button><Jump className={s.book} href={cta.href}>{cta.label}</Jump></div>
           </>
         )}
       </div>

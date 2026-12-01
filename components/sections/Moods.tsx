@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
+import { Jump } from "@/components/Jump";
 import { Scene } from "@/components/three/Scene";
 import { cta, moods } from "@/content/landing";
 import { Band } from "./Band";
@@ -28,7 +28,7 @@ export function Moods() {
         <div ref={card} className={s.card} aria-live="polite">
           <p className={s.parent}>{m.parent}</p><h3>What is really going on</h3><p>{m.why}</p>
           <h3>Say this tonight</h3><p className={s.quote}>“{m.tip}”</p>
-          <Link href={cta.href}>{cta.label}</Link>
+          <Jump href={cta.href}>{cta.label}</Jump>
         </div>
       </div>
       <p className={s.src}><a href={moods.source.href} rel="noopener">{moods.source.label}</a></p>

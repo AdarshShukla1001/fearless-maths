@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { Jump } from "@/components/Jump";
 import { whatsappLink } from "@/config/site";
 import { TestPaper } from "@/components/paper/TestPaper";
 import { check, cta, hero } from "@/content/landing";
@@ -24,7 +24,7 @@ export function Hero() {
         <div className={s.act} data-cta>
           <div className={s.buttons}>
             <a className="btn" href={link.href} {...(link.outside ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{link.label}</a>
-            {link.outside && <Link className={s.second} href={cta.href}>{cta.label}</Link>}
+            {link.outside && <Jump className={s.second} href={cta.href}>{cta.label}</Jump>}
           </div>
           {link.outside && <p className={s.soft}>{check.note}</p>}
           <p className={s.strip}>{hero.strip}</p>
