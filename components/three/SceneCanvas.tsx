@@ -13,9 +13,10 @@ import { views, type SceneName } from "./scenes";
 const builders = { hero: buildHero, mood: buildMood, path: buildPath, bridge: buildBridge, wave: buildWave };
 const FOV = 26;
 
-type Props = { name: SceneName; state: number; still?: boolean; onReady?: () => void; onDrop?: () => void };
+export type Cheer = { n: number; ok: boolean };
+type Props = { name: SceneName; state: number; still?: boolean; cheer?: Cheer; onReady?: () => void; onDrop?: () => void };
 
-function World({ name, state, still = false, onReady, onDrop }: Props) {
+function World({ name, state, still = false, cheer, onReady, onDrop }: Props) {
   const { camera, size, gl, scene } = useThree();
   const built = useMemo(() => builders[name](getComputedStyle(document.body).fontFamily), [name]);
   const view = views[name];
@@ -33,6 +34,8 @@ function World({ name, state, still = false, onReady, onDrop }: Props) {
     return () => { scene.environment = null; tex.dispose(); };
   }, [gl, scene]);
   useEffect(() => () => built.dispose(), [built]);
+  const cheered = useRef(cheer?.n ?? 0);
+  useEffect(() => { if (cheer && cheer.n !== cheered.current) { cheered.current = cheer.n; built.react?.(cheer.ok); } }, [built, cheer]);
   useLayoutEffect(() => { built.apply(state, r.current.first || still); }, [built, state, still]);
 
   useLayoutEffect(() => {

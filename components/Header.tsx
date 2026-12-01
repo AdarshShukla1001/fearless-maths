@@ -9,7 +9,7 @@ export function Header() {
       <div className={s.bar}>
         <Logo />
         <nav className={s.nav} aria-label="Main">
-          <Link href="/#help">How marks come back</Link><Link href="/#play">Try a class</Link><Link href="/#teacher">Teacher</Link><Link href="/#free-class">Free class</Link>
+          <Link href="/#help">How marks come back</Link><Link href="/#play">Maths game</Link><Link href="/#teacher">Teacher</Link>
           <Link href={cta.href} className={s.small}>{cta.short}</Link>
         </nav>
       </div>

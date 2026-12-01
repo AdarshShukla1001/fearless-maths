@@ -10,7 +10,7 @@ export function Footer() {
       <div className={s.foot}>
         <div><Logo /><p>{site.promise}</p>{wa && <p><a href={wa} target="_blank" rel="noopener noreferrer">WhatsApp {whatsappDisplay}</a></p>}</div>
         <p className={s.help}>We teach maths and do not diagnose. If a child talks about harming themselves, please act today: Tele MANAS <strong>14416</strong> or Childline <strong>1098</strong>. Both are free across India.</p>
-        <nav aria-label="Footer"><Link href="/gap-check">Maths story</Link><Link href="/privacy">Privacy</Link></nav>
+        <nav aria-label="Footer"><Link href="/#game">Maths game</Link><Link href="/privacy">Privacy</Link></nav>
       </div>
     </footer>
   );

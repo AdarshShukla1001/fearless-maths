@@ -2,19 +2,18 @@
 import { site } from "@/config/site";
 import type { Mood } from "@/components/three/moods";
 
-export const check = { label: "Draw my child’s maths story, free", href: "/gap-check" };
+export const check = {
+  label: "Send the last test paper, free check",
+  note: "WhatsApp opens with a message ready. Attach a photo with your child’s name and school covered.",
+};
 export const cta = { label: "Book a free first class", short: "Free class", href: "/#book" };
 
 export const hero = {
   title: ["Maths marks slipping?", "Let’s find out why."],
-  body: "Live one-to-one classes for Class 3 to 8. We find the missing idea, rebuild it with hands-on learning, then practise this week’s school chapter. You see progress every week.",
+  body: "Live one-to-one classes for Class 5 to 10. We read your child’s test paper, find the missing idea and fix it, then practise this week’s school chapter.",
   strip: site.tutorName
     ? `Taught live by ${site.tutorName}. You can sit in on any class.`
     : "Taught live, one to one. You can sit in on any class.",
-  hint: "One missing block makes the rest wobble. Drag it in.",
-  done: "Gap filled. Now the rest can stand.",
-  fill: "Drop it in for me",
-  again: "Play again",
 };
 
 export type MoodCard = { id: Mood; name: string; sign: string; parent: string; why: string; tip: string };
@@ -44,8 +43,8 @@ export const help = {
   },
   path: "How we bring them back up",
   steps: [
-    { tag: "Find", when: "Class 1", title: "Find the missing idea", body: "Each stumble takes us one idea further back, until we reach the piece that is missing.", sees: "You see: a plain one-page result.", mood: "grumpy" },
-    { tag: "Fill", when: "First weeks", title: "Rebuild it by hand", body: "Blocks, rotis and coins before symbols. Nobody says which class the idea is from.", sees: "You see: the first win, in your weekly note.", mood: "curious" },
+    { tag: "Find", when: "First class", title: "Find the missing idea", body: "Each stumble takes us one idea further back, until we reach the piece that is missing.", sees: "You see: a plain one-page result.", mood: "grumpy" },
+    { tag: "Fill", when: "First weeks", title: "Rebuild it by hand", body: "Blocks, pictures and real things before symbols. Nobody says which class the idea is from.", sees: "You see: the first win, in your weekly note.", mood: "curious" },
     { tag: "Play", when: "First weeks", title: "Play it, then write it", body: "A small game makes the idea theirs. Then they do the same idea as a written sum.", sees: "You see: sums done with less help.", mood: "curious" },
     { tag: "Win", when: "Every class", title: "Explain it back", body: "Every class starts with something they can do and ends with them teaching it back.", sees: "You see: your child explaining maths to you.", mood: "happy" },
     { tag: "Catch up", when: "As the gap closes", title: "Use it in school", body: "We practise this week’s chapter and the next test, starting with the easiest question.", sees: "You see: the next school test, marked by their own teacher.", mood: "happy" },
@@ -54,8 +53,8 @@ export const help = {
 };
 
 export const play = {
-  title: "Try a piece of a class",
-  body: "Our lessons use toys like these before any written sum. Try one with your child. There is no timer and no score.",
+  title: "Hand the phone to your child",
+  body: "Five hands-on exercises for their class. There is no timer, and every try earns a star.",
 };
 
 export const teacher = {
@@ -104,7 +103,7 @@ export const faq = {
     { q: "Will it clash with how school teaches?", a: "We work from your child’s own textbook and last test. Hands-on pictures come first so that the school method makes sense." },
     { q: "Who is the teacher?", a: "A one-to-one tutor with an engineering and competitive programming background. You can sit in on any class and judge for yourself." },
     { q: "We already have tuition. Should we stop?", a: "No need. Tuition can cover the syllabus while we fix the base under it." },
-    { q: "Which classes and boards?", a: "Class 3 to 8. The older ideas we go back to, such as place value, division and fractions, are shared by every board." },
+    { q: "Which classes and boards?", a: "Class 5 to 10. The older ideas we go back to, such as fractions, negative numbers and equations, are shared by every board. For the current chapter we use your child’s own textbook." },
     { q: "Where do classes happen?", a: "Online only, one to one, on a video call with a shared whiteboard. A phone works, though a laptop or tablet is easier for the child." },
     { q: "Could it be something more than a gap?", a: "It could. We teach maths and do not diagnose. If your child panics in every subject, or seems unable to judge quantity at all, please speak to a doctor, a school counsellor or a learning specialist." },
   ],

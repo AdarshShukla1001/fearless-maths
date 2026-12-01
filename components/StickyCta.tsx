@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
-import { check } from "@/content/landing";
+import { whatsappLink } from "@/config/site";
+import { check, cta } from "@/content/landing";
+import { paperMessage } from "@/lib/booking";
 import s from "./Chrome.module.css";
 
 /** Phone only. Hidden while another main button is on screen. */
@@ -14,8 +15,9 @@ export function StickyCta() {
       for (const e of es) { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); }
       setHidden(on.size > 0);
     });
-    document.querySelectorAll("[data-cta], #book, #footer").forEach((el) => io.observe(el));
+    document.querySelectorAll("[data-cta], #game, #book, #footer").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
-  return <div className={s.sticky} data-hidden={hidden || undefined} inert={hidden}><Link className="btn" href={check.href}>{check.label}</Link></div>;
+  const wa = whatsappLink(paperMessage());
+  return <div className={s.sticky} data-hidden={hidden || undefined} inert={hidden}>{wa ? <a className="btn" href={wa} target="_blank" rel="noopener noreferrer">{check.label}</a> : <a className="btn" href="#book">{cta.label}</a>}</div>;
 }

@@ -20,10 +20,10 @@ function canRun3D() {
   return allowed;
 }
 
-type Props = { name: SceneName; state: number; alt: string; priority?: boolean; className?: string; onDrop?: () => void };
+type Props = { name: SceneName; state: number; alt: string; priority?: boolean; className?: string; cheer?: { n: number; ok: boolean }; onDrop?: () => void };
 
 /** A still picture first. The live scene runs only while it is near the screen, on devices that can manage it. */
-export function Scene({ name, state, alt, priority = false, className = "", onDrop }: Props) {
+export function Scene({ name, state, alt, priority = false, className = "", cheer, onDrop }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
   const [ready, setReady] = useState(false);
@@ -48,7 +48,7 @@ export function Scene({ name, state, alt, priority = false, className = "", onDr
     <div ref={box} className={`${s.box} ${className}`} role="img" aria-label={alt} data-live={ready || undefined}>
       <img className={s.poster} src={poster(name, state)} alt="" width={Math.round(views[name].w * 100)} height={Math.round(views[name].h * 100)}
         loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} decoding="async" />
-      {live && <div className={s.canvas}><SceneCanvas name={name} state={state} onReady={() => setReady(true)} onDrop={onDrop} /></div>}
+      {live && <div className={s.canvas}><SceneCanvas name={name} state={state} cheer={cheer} onReady={() => setReady(true)} onDrop={onDrop} /></div>}
     </div>
   );
 }

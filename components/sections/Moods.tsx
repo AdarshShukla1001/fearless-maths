@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Scene } from "@/components/three/Scene";
-import { check, moods } from "@/content/landing";
+import { cta, moods } from "@/content/landing";
 import { Band } from "./Band";
 import s from "./Moods.module.css";
 
@@ -22,7 +22,7 @@ export function Moods() {
         <div className={s.card} aria-live="polite">
           <p className={s.parent}>{m.parent}</p><h3>What is really going on</h3><p>{m.why}</p>
           <h3>Say this tonight</h3><p className={s.quote}>“{m.tip}”</p>
-          <Link href={check.href}>{check.label}</Link>
+          <Link href={cta.href}>{cta.label}</Link>
         </div>
       </div>
       <p className={s.src}><a href={moods.source.href} rel="noopener">{moods.source.label}</a></p>

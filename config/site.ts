@@ -5,9 +5,9 @@
 export const site = {
   name: "FearLess Maths",
   promise: "Confidence first, marks follow.",
-  title: "One-to-One Maths Classes, Class 3 to 8",
+  title: "One-to-One Maths Classes, Class 5 to 10",
   description:
-    "Maths marks slipping? Live one-to-one online classes for Class 3 to 8. We find the missing idea, rebuild it, then practise the school chapter. The first class is free.",
+    "Maths marks slipping? Live one-to-one online classes for Class 5 to 10. We find the missing idea, rebuild it, then practise the school chapter. The first class is free.",
   /** Full address once the domain is bought, e.g. "https://fearlessmaths.in" */
   url: "",
   /** Country code and number, digits only. */

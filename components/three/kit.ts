@@ -16,6 +16,8 @@ export type Built = {
   tick: (t: number, dt: number, snap: boolean) => void;
   look?: (x: number, y: number) => void;
   poke?: (ray: THREE.Raycaster) => boolean;
+  /** A short reaction to a right or wrong answer. */
+  react?: (ok: boolean) => void;
   drag?: { hit: (ray: THREE.Raycaster) => boolean; move: (ray: THREE.Raycaster) => void; end: (moved: boolean) => boolean; armed: () => boolean };
   dispose: () => void;
 };
