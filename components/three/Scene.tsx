@@ -12,8 +12,11 @@ function canRun3D() {
   if (allowed !== null) return allowed;
   try {
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const gl = calm || saving ? null : document.createElement("canvas").getContext("webgl2");
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+    const saving = nav.connection?.saveData;
+    // Small phones with little memory keep the still pictures: quicker, cooler and kinder to data.
+    const modest = matchMedia("(max-width: 760px)").matches && ((nav.deviceMemory ?? 8) <= 3 || navigator.hardwareConcurrency <= 4);
+    const gl = calm || saving || modest ? null : document.createElement("canvas").getContext("webgl2");
     gl?.getExtension("WEBGL_lose_context")?.loseContext();
     allowed = Boolean(gl);
   } catch { allowed = false; }

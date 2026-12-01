@@ -3,5 +3,8 @@
 .list summary { cursor: pointer; padding: 1rem 2.5rem 1rem 0; font: 700 1.3rem/1.3 var(--display); list-style: none; position: relative; min-height: 58px; }
 .list summary::-webkit-details-marker { display: none; }
 .list summary::after { content: "+"; position: absolute; right: 0.3rem; top: 0.75rem; font: 700 1.8rem/1.1 var(--display); color: var(--sun); }
-.list details[open] summary::after { content: "−"; }
+.list details[open] > summary::after { content: "−"; }
 .list p { padding-bottom: 1.2rem; font-size: 1.15rem; }
+.more > summary { color: var(--sun); }
+.more .list { border-top: 1px solid var(--line); max-width: none; }
+@media (max-width: 760px) { .list summary { font-size: 1.1rem; padding: 0.75rem 2rem 0.7rem 0; min-height: 48px; } .list summary::after { top: 0.5rem; } .list p { font-size: 1.05rem; padding-bottom: 0.9rem; } }

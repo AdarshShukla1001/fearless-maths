@@ -19,3 +19,8 @@
 .text h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; }
 .text p { font-size: 1.3rem; line-height: 1.45; }
 @media (max-width: 600px) { .scene { aspect-ratio: 17 / 7.6; } .text { min-height: 14.5rem; } .panel { margin-inline: -10px; } }
+@media (max-width: 600px) {
+  .why, .path, .row { gap: 0.8rem; } .why h3, .path h3.head { font-size: 1.35rem; } .ctl { gap: 0.6rem; } .ctl p { font-size: 1.12rem; min-height: 2.6em; }
+  .nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.35rem; } .nav button { padding: 0.55rem 0.15rem 0.4rem; font-size: 0.95rem; line-height: 1.1; } .nav button span { display: none; }
+  .text { min-height: 11.2rem; gap: 0.15rem; } .text h3 { font-size: 1.35rem; } .text p { font-size: 1.08rem; }
+}

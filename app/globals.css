@@ -12,7 +12,9 @@
   --gutter-r: max(18px, env(safe-area-inset-right, 0px));
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+/* No double-tap zoom on controls, and sliders never fight with scrolling. */
+a, button, summary, label { touch-action: manipulation; } input[type="range"] { touch-action: pan-y; }
 body {
   margin: 0; color: var(--ink); font: 400 1.125rem/1.6 var(--body); background: var(--sheet);
 }
@@ -39,3 +41,12 @@ img { max-width: 100%; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--sheet); padding: 0.7rem 1rem; z-index: 30; }
 .skip:focus { left: 8px; top: 8px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (max-width: 760px) {
+  html { scroll-padding: 66px 0 90px; }
+  body { font-size: 1.0625rem; line-height: 1.5; }
+  h2 { font-size: 1.9rem; }
+  .btn { font-size: 1.1rem; padding: 0.9rem 1.3rem; }
+  /* Clear of the fixed bar at the end of the page. */
+  body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) { html { scroll-padding: 8px 0; } }

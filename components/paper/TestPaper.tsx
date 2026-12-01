@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Maths } from "@/components/Maths";
 import { marksLost, paperGrades, papers } from "@/lib/papers";
 import s from "./TestPaper.module.css";
@@ -11,6 +11,9 @@ const words = ["", "One", "Two", "Three"];
 export function TestPaper({ grade, onGrade, link }: { grade: string; onGrade: (g: string) => void; link: { href: string; label: string; outside: boolean } }) {
   const [open, setOpen] = useState<number[]>([]);
   const [last, setLast] = useState(-1);
+  const why = useRef<HTMLLIElement>(null);
+  // On a phone the explanation opens below the fold, so bring it up.
+  useEffect(() => { if (last >= 0 && matchMedia("(max-width: 760px)").matches) why.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [last]);
   const list = papers[grade], all = open.length === list.length;
   const choose = (g: string) => { onGrade(g); setOpen([]); setLast(-1); };
   const tap = (i: number) => { setLast(last === i ? -1 : i); if (!open.includes(i)) setOpen([...open, i]); };
@@ -29,7 +32,7 @@ export function TestPaper({ grade, onGrade, link }: { grade: string; onGrade: (g
           {list.map((m, i) => {
             const found = open.includes(i), shown = last === i;
             return (
-              <li key={grade + i}>
+              <li key={grade + i} ref={shown ? why : undefined}>
                 <button type="button" className={s.line} data-found={found || undefined} aria-expanded={shown} aria-controls={`paper-${i}`} onClick={() => tap(i)}>
                   <span className={s.wrote}><Maths>{m.wrote}</Maths></span>
                   <small>{found ? "Gap found" : `${m.marks} ${m.marks === 1 ? "mark" : "marks"} lost`}</small>

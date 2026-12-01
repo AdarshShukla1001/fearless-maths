@@ -19,5 +19,12 @@ export function StickyCta() {
     return () => io.disconnect();
   }, []);
   const wa = whatsappLink(paperMessage());
-  return <div className={s.sticky} data-hidden={hidden || undefined} inert={hidden}>{wa ? <a className="btn" href={wa} target="_blank" rel="noopener noreferrer">{check.label}</a> : <a className="btn" href="#book">{cta.label}</a>}</div>;
+  return (
+    <div className={s.sticky} data-hidden={hidden || undefined} inert={hidden}>
+      <div className={s.two}>
+        {wa && <a className="btn" href={wa} target="_blank" rel="noopener noreferrer">{check.short}</a>}
+        <a className="btn-plain" href="#book">{cta.short}</a>
+      </div>
+    </div>
+  );
 }

@@ -7,3 +7,4 @@
 .svg[data-i="1"] .b, .svg[data-i="2"] .b { transform: translateX(34px); }
 .say { font: 700 1.4rem/1.25 var(--display); min-height: 2.5em; display: grid; place-items: center; }
 @media (min-width: 900px) { .grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } .demo { padding: 2rem; } }
+@media (max-width: 760px) { .grid { gap: 1.1rem; } .text { font-size: 1.08rem; gap: 0.6rem; } .demo { padding: 1rem 0.9rem 1.2rem; gap: 0.5rem; } .say { font-size: 1.15rem; } }

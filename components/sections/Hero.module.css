@@ -12,3 +12,8 @@
 .strip { color: var(--soft); font-weight: 600; }
 @media (min-width: 960px) { .inner { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); grid-template-rows: auto 1fr; gap: 1.7rem 2.5rem; padding-top: 2rem; padding-bottom: 3.5rem; align-items: start; } .text { align-self: end; padding-top: 1.5rem; } .paper { grid-column: 2; grid-row: 1 / span 2; } .text { gap: 1.7rem; } .text h1 span { display: block; text-wrap: balance; }
 .lead { font-size: 1.35rem; } }
+@media (max-width: 760px) {
+  .inner { gap: 0.9rem; padding-bottom: 1.8rem; } .text { gap: 0.6rem; } .lead { font-size: 1.06rem; }
+  .text h1 { font-size: clamp(1.75rem, 8.6vw, 2.2rem); } .buttons { width: 100%; } .buttons :global(.btn) { flex: 1 1 100%; }
+  .second { min-height: 44px; display: inline-flex; align-items: center; padding: 0; } .act { gap: 0.4rem; }
+}

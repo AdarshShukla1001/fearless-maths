@@ -4,6 +4,7 @@ import type { Mood } from "@/components/three/moods";
 
 export const check = {
   label: "Send the last test paper, free check",
+  short: "Send test paper",
   note: "WhatsApp opens with a message ready. Attach a photo with your child’s name and school covered.",
 };
 export const cta = { label: "Book a free first class", short: "Free class", href: "/#book" };

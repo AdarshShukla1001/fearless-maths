@@ -48,7 +48,7 @@ export function Help() {
       <div ref={box} className={s.panel}><Scene name="path" state={i} className={s.scene} alt={`Gappu hopping along five blocks: find, fill, play, win, catch up. Gappu is on ${x.tag}.`} /></div>
       <div className={s.row}>
         <div className={s.nav} role="group" aria-label="Steps">
-          {help.steps.map((p, j) => <button key={p.tag} type="button" aria-pressed={i === j} onClick={() => { touched.current = true; setI(j); }}>{j + 1}. {p.tag}</button>)}
+          {help.steps.map((p, j) => <button key={p.tag} type="button" aria-pressed={i === j} onClick={() => { touched.current = true; setI(j); }}><span>{j + 1}. </span>{p.tag}</button>)}
         </div>
         <div className={s.text}><p className={s.when}>{x.when}</p><h3>{x.title}</h3><p>{x.body}</p><p className={s.sees}>{x.sees}</p></div>
       </div>
