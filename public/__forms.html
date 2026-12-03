@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- Netlify reads this page when it deploys to learn the booking form and its fields. Parents never see it.
+     Keep the field names the same as FIELDS in lib/booking.ts. -->
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Forms</title></head>
+<body>
+  <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+    <input type="hidden" name="subject">
+    <input type="text" name="name">
+    <input type="tel" name="phone">
+    <input type="email" name="email">
+    <input type="text" name="class">
+    <input type="text" name="days">
+    <input type="text" name="time">
+    <input type="text" name="test-paper">
+    <textarea name="note"></textarea>
+    <input type="file" name="attachment">
+    <input type="text" name="bot-field">
+  </form>
+</body>
+</html>

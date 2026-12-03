@@ -10,3 +10,6 @@ next-env.d.ts
 PARENT-PLAN.md
 fearless-maths-plan.html
 archive
+
+# Local Netlify folder
+.netlify

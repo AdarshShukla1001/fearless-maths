@@ -7,8 +7,8 @@ export type Booking = { grade: string; days: string[]; times: string[] };
 export type Contact = { parent: string; phone: string; email: string; note: string };
 export type Problems = Partial<Record<"parent" | "phone" | "email" | "grade" | "paper", string>>;
 
-/** FormSubmit's limit for all attachments together. */
-export const PAPER_MAX_MB = 10;
+/** Netlify Forms takes at most 8 MB per booking, so the paper gets 7 and the rest of the form fits in what is left. */
+export const PAPER_MAX_MB = 7;
 
 /** A photo or PDF of the last test paper is optional; when given it must be one we can open, and small enough to email. */
 export function checkPaper(file: { size: number; type: string } | null): string | undefined {
@@ -40,22 +40,24 @@ export function checkBooking(b: Booking, c: Contact): Problems {
   return p;
 }
 
-/** The fields of the email we receive, in reading order. Keys starting with "_" are FormSubmit settings, not shown as rows. */
-export function bookingEmail(b: Booking, c: Contact, cc = "", paper = false): Record<string, string> {
+/** The Netlify form that bookings go to. Its fields are found by Netlify when it reads the built page. */
+export const FORM_NAME = "booking";
+
+/** Every field the booking sends, in reading order. "subject" sets the notification email's subject line. */
+export const FIELDS = ["subject", "name", "phone", "email", "class", "days", "time", "test-paper", "note"] as const;
+
+/** The fields of the booking we receive by email, in reading order. */
+export function bookingFields(b: Booking, c: Contact, paper = false): Record<(typeof FIELDS)[number], string> {
   const email = c.email.trim();
   return {
-    _subject: `Free class booking${paper ? " + test paper" : ""}: Class ${b.grade}, ${c.parent.trim()}`,
-    _template: "table",
-    _captcha: "false",
-    ...(cc ? { _cc: cc } : {}),
-    ...(email ? { _replyto: email } : {}),
-    "Parent’s name": c.parent.trim(),
-    "Phone": cleanPhone(c.phone) ?? c.phone.trim(),
-    "Email": email || "Not given",
-    "Class": b.grade,
-    "Days that suit": inOrder(days, b.days),
-    "Time of day": inOrder(times, b.times),
-    "Test paper": paper ? "Attached" : "Not sent",
-    "Anything else": c.note.trim() || "Nothing",
+    subject: `Free class booking${paper ? " + test paper" : ""}: Class ${b.grade}, ${c.parent.trim()}`,
+    name: c.parent.trim(),
+    phone: cleanPhone(c.phone) ?? c.phone.trim(),
+    email: email || "Not given",
+    class: b.grade,
+    days: inOrder(days, b.days),
+    time: inOrder(times, b.times),
+    "test-paper": paper ? "Attached" : "Not sent",
+    note: c.note.trim() || "Nothing",
   };
 }

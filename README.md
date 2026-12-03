@@ -3,7 +3,7 @@
 Landing page, playground, booking form and a sample test paper parents can tap, and a five-level maths game for Class 5 to 10. Next.js, React Three Fiber, no database.
 
 - `npm run dev` to work, `npm run build && npm start` to run for real, `npm test` for the booking and game rules.
-- `config/site.ts`: domain, the inboxes booking forms are emailed to, tutor name. Search engines stay blocked until `url` is set.
+- `config/site.ts`: domain, whether the booking form shows, tutor name. Bookings go to Netlify Forms (`public/__forms.html` declares the fields); the inboxes that get them are set in the Netlify dashboard. Search engines stay blocked until `url` is set.
 - `content/landing.ts`: every word on the landing page.
 - `components/three/gappu.ts`: Gappu, his moods and moves. `build*.ts` are the scenes he appears in.
 - `lib/game.ts`: the exercises for each class. `components/game/`: the game and its boards. `lib/papers.ts`: the sample papers in the hero.

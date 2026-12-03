@@ -5,7 +5,7 @@ import { THANKS_KEY } from "@/components/sections/Book";
 
 type Sent = { name?: string; grade?: string; paper?: boolean };
 
-/** Where FormSubmit sends parents after a booking. */
+/** Where parents land once their booking has reached Netlify. */
 export function Thanks() {
   const [sent, setSent] = useState<Sent>({});
   useEffect(() => { try { setSent(JSON.parse(sessionStorage.getItem(THANKS_KEY) ?? "{}")); } catch { /* nothing saved */ } }, []);
