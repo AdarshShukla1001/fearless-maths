@@ -1,0 +1,9 @@
+# Netlify serves the same plain-file build as GitHub Pages, from the site root.
+[build]
+  command = "npm test && npm run build"
+  publish = "out"
+
+[build.environment]
+  PAGES = "1"
+  BASE_PATH = ""
+  NODE_VERSION = "24"

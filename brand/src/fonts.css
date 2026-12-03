@@ -1,0 +1,11 @@
+@font-face { font-family: "Baloo 2"; font-weight: 400 800; src: url(../fonts/Baloo2-latin.woff2) format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 400; src: url(../fonts/Mukta-400-latin.woff2) format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 600; src: url(../fonts/Mukta-600-latin.woff2) format("woff2"); }
+@font-face { font-family: "Mukta"; font-weight: 700; src: url(../fonts/Mukta-700-latin.woff2) format("woff2"); }
+:root { --ink: #1c2b4f; --blue: #2454c0; --sun: #ffc83d; --green: #17663f; --mist: #eef4fd; --soft: #4a5a82; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Mukta", sans-serif; color: var(--ink); }
+.word { font: 800 1em/1 "Baloo 2", sans-serif; letter-spacing: -0.02em; white-space: nowrap; }
+.word b { font-weight: inherit; color: var(--blue); }
+.dark .word { color: #fff; } .dark .word b { color: var(--sun); }

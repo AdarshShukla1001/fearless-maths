@@ -1,17 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { whatsappDisplay, whatsappLink } from "@/config/site";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { site } from "@/config/site";
 import { Scene } from "@/components/three/Scene";
 import { book, faq } from "@/content/landing";
-import { bookingMessage, days, grades, times } from "@/lib/booking";
+import { bookingEmail, checkBooking, checkPaper, days, grades, PAPER_MAX_MB, times, type Contact, type Problems } from "@/lib/booking";
 import { Band } from "./Band";
 import s from "./Book.module.css";
 import f from "./Faq.module.css";
 
-function Chips({ legend, name, all, value, multi, cols, label = (x) => x, onChange }: { legend: string; name: string; all: string[]; value: string[]; multi?: boolean; cols: "grid3" | "grid7"; label?: (x: string) => string; onChange: (v: string[]) => void }) {
+/** The thank-you page reads this to greet the parent by name. It stays in this browser tab only. */
+export const THANKS_KEY = "fm-booking";
+
+function Chips({ legend, name, all, value, multi, cols, label = (x) => x, error, onChange }: { legend: string; name: string; all: string[]; value: string[]; multi?: boolean; cols: "grid3" | "grid7"; label?: (x: string) => string; error?: string; onChange: (v: string[]) => void }) {
   return (
-    <fieldset className={`${s.set} ${s[cols]}`}>
+    <fieldset className={`${s.set} ${s[cols]}`} aria-describedby={error ? `${name}-err` : undefined}>
       <legend>{legend}</legend>
       <div>
         {all.map((x) => {
@@ -23,17 +26,65 @@ function Chips({ legend, name, all, value, multi, cols, label = (x) => x, onChan
           );
         })}
       </div>
+      {error && <p id={`${name}-err`} className={s.err}>{error}</p>}
     </fieldset>
   );
 }
 
+function Field({ id, label, hint, error, children }: { id: string; label: string; hint?: string; error?: string; children: ReactNode }) {
+  return (
+    <div className={s.field}>
+      <label htmlFor={id}>{label}{hint && <span> {hint}</span>}</label>
+      {children}
+      {error && <p id={`${id}-err`} className={s.err}>{error}</p>}
+    </div>
+  );
+}
+
+/**
+ * Two forms. The one parents see checks their answers here, on the page.
+ * The hidden one is what goes to FormSubmit: a normal post, because that is the documented way to attach a file.
+ * FormSubmit emails it and sends the parent back to our /thanks page.
+ */
 export function Book() {
   const [grade, setGrade] = useState<string[]>([]);
   const [d, setD] = useState<string[]>([]);
   const [t, setT] = useState<string[]>([]);
-  const [nudge, setNudge] = useState(false);
-  const message = bookingMessage({ grade: grade[0] ?? "", days: d, times: t });
-  const link = whatsappLink(message);
+  const [c, setC] = useState<Contact>({ parent: "", phone: "", email: "", note: "" });
+  const [paper, setPaper] = useState<File | null>(null);
+  const [problems, setProblems] = useState<Problems>({});
+  const [sending, setSending] = useState(false);
+  const [next, setNext] = useState("");
+  const ui = useRef<HTMLFormElement>(null);
+  const post = useRef<HTMLFormElement>(null);
+  const file = useRef<HTMLInputElement>(null);
+  const booking = { grade: grade[0] ?? "", days: d, times: t };
+
+  useEffect(() => {
+    setNext(`${location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/thanks/`);
+    // Coming back with the browser's Back button: let them send again.
+    const back = (e: PageTransitionEvent) => { if (e.persisted) setSending(false); };
+    window.addEventListener("pageshow", back);
+    return () => window.removeEventListener("pageshow", back);
+  }, []);
+
+  const edit = (k: keyof Contact) => (e: { target: { value: string } }) => { setC({ ...c, [k]: e.target.value }); if (problems[k as keyof Problems]) setProblems({ ...problems, [k]: undefined }); };
+  const aria = (k: keyof Problems) => ({ "aria-invalid": problems[k] ? true : undefined, "aria-describedby": problems[k] ? `b-${k}-err` : undefined });
+  const choose = (picked: File | null) => { setPaper(picked); setProblems({ ...problems, paper: checkPaper(picked) }); };
+  const clearPaper = () => { if (file.current) file.current.value = ""; choose(null); file.current?.focus(); };
+
+  function send(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (sending) return;
+    const found: Problems = { ...checkBooking(booking, c), paper: checkPaper(paper) };
+    setProblems(found);
+    const first = (["grade", "parent", "phone", "email", "paper"] as const).find((k) => found[k]);
+    if (first) { ui.current?.querySelector<HTMLElement>(first === "grade" ? "input[name=b-grade]" : `#b-${first}`)?.focus(); return; }
+    try { sessionStorage.setItem(THANKS_KEY, JSON.stringify({ name: c.parent.trim().split(/\s+/)[0], grade: booking.grade, paper: !!paper })); } catch { /* private mode: the thank-you page still works, just without the name */ }
+    setSending(true);
+    post.current?.submit();
+  }
+
   return (
     <Band id="questions" tone="ink" title={faq.title}>
       <div className={f.list}>
@@ -44,18 +95,48 @@ export function Book() {
       <h2>{book.title}</h2>
       <p className={s.lead}>{book.body}</p>
       <div className={s.grid}>
-        <div className={s.form}>
-          <Chips legend="Your child’s class" cols="grid3" name="b-grade" all={grades} value={grade} label={(x) => `Class ${x}`} onChange={(v) => { setGrade(v); setNudge(false); }} />
-          <Chips legend="Days that suit you" cols="grid7" name="b-days" all={days} value={d} multi onChange={setD} />
-          <Chips legend="Time of day" cols="grid3" name="b-time" all={times} value={t} multi onChange={setT} />
-          <div className={s.go}>
-            {link ? <a className="btn" href={link} target="_blank" rel="noopener noreferrer" onClick={(e) => { if (!grade.length) { e.preventDefault(); setNudge(true); } }}>Send on WhatsApp</a> : <p>Bookings open soon.</p>}
-            <p role="status">{nudge ? "Please choose your child’s class first." : ""}</p>
-          </div>
-          <p className={s.note}>The first class is free. Online only, and no payment details to book.{link && <> You can also message {whatsappDisplay}.</>}</p>
-        </div>
+        {!site.bookingTo ? <p>Bookings open soon.</p> : (
+          <form ref={ui} className={s.form} onSubmit={send} noValidate>
+            <Chips legend="Your child’s class" cols="grid3" name="b-grade" all={grades} value={grade} label={(x) => `Class ${x}`} error={problems.grade} onChange={(v) => { setGrade(v); setProblems({ ...problems, grade: undefined }); }} />
+            <Chips legend="Days that suit you" cols="grid7" name="b-days" all={days} value={d} multi onChange={setD} />
+            <Chips legend="Time of day" cols="grid3" name="b-time" all={times} value={t} multi onChange={setT} />
+            <div className={s.pair}>
+              <Field id="b-parent" label="Your name" error={problems.parent}>
+                <input id="b-parent" autoComplete="name" maxLength={80} value={c.parent} onChange={edit("parent")} {...aria("parent")} />
+              </Field>
+              <Field id="b-phone" label="Mobile number" error={problems.phone}>
+                <input id="b-phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} placeholder="98765 43210" value={c.phone} onChange={edit("phone")} {...aria("phone")} />
+              </Field>
+            </div>
+            <Field id="b-email" label="Email" hint="(optional)" error={problems.email}>
+              <input id="b-email" type="email" inputMode="email" autoComplete="email" maxLength={120} value={c.email} onChange={edit("email")} {...aria("email")} />
+            </Field>
+            <Field id="b-paper" label="Last test paper" hint={`(optional, photo or PDF up to ${PAPER_MAX_MB} MB)`} error={problems.paper}>
+              <p className={s.tip}>Please cover your child’s name and school before you take the photo.</p>
+              <div className={s.file}>
+                {/* Belongs to the hidden form, so the file travels with the email. */}
+                <input ref={file} id="b-paper" form="b-post" name="attachment" type="file" accept="image/*,application/pdf" onChange={(e) => choose(e.target.files?.[0] ?? null)} {...aria("paper")} />
+                {paper && <button type="button" className={s.remove} onClick={clearPaper}>Remove</button>}
+              </div>
+            </Field>
+            <Field id="b-note" label="Anything we should know?" hint="(optional, no need for your child’s name)">
+              <textarea id="b-note" rows={3} maxLength={500} value={c.note} onChange={edit("note")} />
+            </Field>
+            <input className={s.honey} form="b-post" type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+            <div className={s.go}>
+              <button className="btn" type="submit" disabled={sending}>{sending ? "Sending…" : "Book the free class"}</button>
+            </div>
+            <p className={s.note}>The first class is free. Online only, and no payment details to book.</p>
+          </form>
+        )}
         <Scene name="wave" state={0} className={s.scene} alt="Happy green Gappu waving" />
       </div>
+      {site.bookingTo && (
+        <form ref={post} id="b-post" action={`https://formsubmit.co/${site.bookingTo}`} method="POST" encType="multipart/form-data" hidden>
+          {Object.entries(bookingEmail(booking, c, site.bookingCc, !!paper)).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+          {next && <input type="hidden" name="_next" value={next} />}
+        </form>
+      )}
       </div>
     </Band>
   );

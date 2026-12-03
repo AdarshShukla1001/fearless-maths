@@ -4,8 +4,7 @@ import type { Mood } from "@/components/three/moods";
 
 export const check = {
   label: "Send the last test paper, free check",
-  short: "Send test paper",
-  note: "WhatsApp opens with a message ready. Attach a photo with your child’s name and school covered.",
+  note: "Add a photo of the paper in the short form below. Cover your child’s name and school first.",
 };
 export const cta = { label: "Book a free first class", short: "Free class", href: "/#book" };
 
@@ -112,5 +111,5 @@ export const faq = {
 
 export const book = {
   title: "Book the free first class",
-  body: "Tell us three things. WhatsApp opens with your message ready, and you can read it before it goes.",
+  body: "Fill in this short form, and add a photo of the last test paper if you have one. We will check it for free and call you to fix a time.",
 };
